@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marble-dark: #111111;
+  --color-marble-black: #0A0A0A;
+  --color-marble-light: #FAFAFA;
+  --color-marble-beige: #F4EFEA;
+  --color-marble-beigeDark: #DFD3C3;
+  --color-marble-gold: #D4AF37;
+  --color-marble-goldDark: #C5A880;
+
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(135deg, #F4EFEA 0%, #D4AF37 50%, #C5A880 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility text-gold-bright {
+  background: linear-gradient(135deg, #FFFFFF 0%, #D4AF37 70%, #C5A880 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility bg-gold-gradient {
+  background: linear-gradient(135deg, #DFD3C3 0%, #D4AF37 50%, #C5A880 100%);
+}
+
+@utility bg-dark-gradient {
+  background: linear-gradient(135deg, #161616 0%, #0A0A0A 100%);
+}
+
+@utility marble-overlay {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/hero_marble.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+}
+
+@utility gold-card {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(17, 17, 17, 0.6);
+  border: 1px solid rgba(223, 211, 195, 0.1);
+  border-radius: 0.5rem;
+  backdrop-filter: blur(12px);
+  transition: all 0.5s;
+  
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(212,175,55,0.4) 0%, rgba(212,175,55,0) 50%, rgba(197,168,128,0.2) 100%) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  
+  &:hover::after {
+    opacity: 1;
+  }
+  
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 10px 30px -15px rgba(212, 175, 55, 0.15);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-marble-black);
+    color: var(--color-marble-light);
+    -webkit-font-smoothing: antialiased;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(26, 26, 26, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: 0.025em;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5A880;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
